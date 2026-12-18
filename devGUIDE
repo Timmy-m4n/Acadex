@@ -1,0 +1,137 @@
+# Download Docker
+sudo apt install -y docker.io
+
+# Install mysql
+sudo docker pull mysql:latest
+
+# Add your user to docker group
+sudo usermod -aG docker $USER
+
+# Restart your terminal session
+close and open it again :)
+
+# Start the mysql docker container
+docker run --name academy_database -d -p 3306:3306 -v /home/pika/developing_stuff/web/lms/app/dockerDB_stuff:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root mysql
+
+#------------------
+#Database Structure
+#------------------
+ 
+# Student Table
+
+-------------------------------------------------------------------------------
+|name|age|id|class|Mathfees|Phyfees|Biofees|Chemfees|Urdufees|Quranfees|Engfees
+-------------------------------------------------------------------------------
+
+#-----------------------
+# Database Configuration
+#-----------------------
+# Creating database user
+create user 'academyUser'@'localhost' identified by 'academyPass';
+
+# Creating database
+create database academyDatabase;
+
+# Creating table on academyDatabase
+use academyDatabase;
+
+CREATE TABLE students (
+    name VARCHAR(255),
+    age INT,
+    id VARCHAR(30),
+    class VARCHAR(100),
+    Mathfees INT,
+    Phyfees INT,
+    Biofees INT,
+    Chemfees INT,
+    Urdufees INT,
+    Quranfees INT
+);
+
+# Grant Privileges to user on the database
+GRANT INSERT, SELECT, DELETE ON academyDatabase.* TO 'academyUser'@'localhost';
+
+flush privileges;
+
+# Add English Column
+ALTER TABLE students
+ADD COLUMN Engfees INT;
+
+
+# Teacher Table
+-----------------------------------------
+name|password|id|email|PhoneNumber|Salary
+-----------------------------------------
+
+CREATE TABLE teachers (
+    name VARCHAR(255),
+    password VARCHAR(255),
+    id VARCHAR(50),
+    email VARCHAR(50),
+    PhoneNumber VARCHAR(50),
+    Salary INT
+);
+
+# Attendance table
+------------------
+Student Names....|
+------------------
+
+CREATE TABLE attendance (
+    student_id VARCHAR(30) NOT NULL,
+    student_name VARCHAR(255) NOT NULL,
+    attendance BOOLEAN NOT NULL,
+    date DATE NOT NULL 
+);
+
+
+------------
+npm install mysql2
+
+npm install express
+
+npm install jsonwebtoken
+
+npm install cookie-parser
+
+------------
+
+## Test Account
+
+INSERT INTO teachers (name, password, id, email, PhoneNumber, Salary)
+VALUES (
+    'test',
+    'test',
+    '123',
+    'test@test.com',
+    '123',
+    123
+);
+
+-----------
+create second account, cause mysql recognizes user with same name, coming from a different IP as different user
+
+CREATE USER 'academyUser'@'172.17.0.1'
+IDENTIFIED BY 'academyPass';
+
+GRANT INSERT, SELECT, UPDATE, DELETE ON academyDatabase.* TO 'academyUser'@'172.17.0.1';
+
+-----------
+
+# Admin Table
+________________
+name|id|password
+----------------
+
+CREATE TABLE admin (
+name VARCHAR(255) NOT NULL,
+id INT NOT NULL,
+password VARCHAR(255) NOT NULL
+)
+
+# Creating entry on the Admin Table for testing purposes
+INSERT INTO admin (name, id, password) VALUES (testadmin, 1, testpassword)
+
+# Adding class column in attendance table
+ALTER TABLE attendance
+ADD COLUMN class_name VARCHAR(100) NOT NULL;
